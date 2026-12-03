@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anatograph-nnunet"
+version = "1.0.0"
+description = "AnatoGraph-nnU-Net: Cross-Dataset 3D Aortic and Abdominal Segmentation via Graph Refinement"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [
+  {name = "Denna Alex"},
+  {name = "Joseph Martinez"},
+  {name = "Charlie Sobyanina"},
+  {name = "Olamide Alabi"},
+  {name = "Muhammad Imran"},
+]
+dependencies = [
+  "nnunetv2==2.8.1",
+  "torch>=2.3,<2.9",
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "nibabel>=5.2",
+  "pandas>=2.0",
+  "tabulate>=0.9",
+  "PyYAML>=6.0",
+  "scikit-image>=0.22",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Repository = "https://github.com/iCARE-Lab/AnatoGraph-nnU-Net"
+
+[project.scripts]
+anatograph-train = "anatograph_nnunet.cli.train:main"
+anatograph-predict = "anatograph_nnunet.cli.predict:main"
+anatograph-evaluate = "anatograph_nnunet.cli.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

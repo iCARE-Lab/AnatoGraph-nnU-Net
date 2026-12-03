@@ -1,0 +1,18 @@
+dataset: btcv
+expected_foreground_classes: 13
+projection_rule: Project abdominal structure factors to the official 13 observed labels.
+mappings:
+  - {label: 0, name: background, structure: background, region: unspecified, compartment: unspecified}
+  - {label: 1, name: spleen, structure: spleen, region: abdomen, compartment: unspecified}
+  - {label: 2, name: right_kidney, structure: right_kidney, region: abdomen, compartment: unspecified}
+  - {label: 3, name: left_kidney, structure: left_kidney, region: abdomen, compartment: unspecified}
+  - {label: 4, name: gallbladder, structure: gallbladder, region: abdomen, compartment: unspecified}
+  - {label: 5, name: esophagus, structure: esophagus, region: abdomen, compartment: unspecified}
+  - {label: 6, name: liver, structure: liver, region: abdomen, compartment: unspecified}
+  - {label: 7, name: stomach, structure: stomach, region: abdomen, compartment: unspecified}
+  - {label: 8, name: aorta, structure: aorta, region: abdomen, compartment: unspecified}
+  - {label: 9, name: inferior_vena_cava, structure: inferior_vena_cava, region: abdomen, compartment: unspecified}
+  - {label: 10, name: portal_and_splenic_veins, structure: portal_and_splenic_veins, region: abdomen, compartment: unspecified}
+  - {label: 11, name: pancreas, structure: pancreas, region: abdomen, compartment: unspecified}
+  - {label: 12, name: right_adrenal_gland, structure: right_adrenal_gland, region: abdomen, compartment: unspecified}
+  - {label: 13, name: left_adrenal_gland, structure: left_adrenal_gland, region: abdomen, compartment: unspecified}

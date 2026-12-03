@@ -1,0 +1,27 @@
+dataset_key: imagetbad
+display_name: ImageTBAD
+nnunet_dataset_id: 503
+nnunet_dataset_name: Dataset503_ImageTBAD
+modality: CTA
+task_type: multiclass_segmentation
+foreground_classes: 3
+class_semantics:
+  - true_lumen
+  - false_lumen
+  - false_lumen_thrombus
+public_case_count: 100
+raw_directory: datasets/raw/imagetbad
+nnunet_directory: datasets/nnUNet_raw/Dataset503_ImageTBAD
+split_manifest: datasets/splits/imagetbad_5fold.json
+split_policy: icare_locked_thrombus_stratified_80_train_20_heldout_with_5fold_development_seed_2026
+primary_metrics:
+  - macro_dsc
+secondary_metrics:
+  - true_lumen_dsc
+  - false_lumen_dsc
+  - false_lumen_thrombus_dsc
+  - nsd
+  - hd95_mm
+  - containment_violation_count
+source_url: https://github.com/XiaoweiXu/Dataset_Type-B-Aortic-Dissection
+access_note: Retain a separate split manifest when reproducing a published paper's split.

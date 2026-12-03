@@ -1,0 +1,376 @@
+{
+  "repository": "iCARE-Lab/AnatoGraph-nnU-Net",
+  "release_tag": "v1.0.0",
+  "models": {
+    "E10_AortaSeg24": {
+      "experiment": "E10",
+      "dataset": "aortaseg24",
+      "description": "AnatoGraph-nnU-Net (23 aortic zones & branches)",
+      "folds": [
+        {
+          "fold": 0,
+          "asset": "E10_AortaSeg24_fold0.tar",
+          "size_mb": 392.54,
+          "sha256": "26b44975c259c86a9f13d4d75561f3832d0ffa8677cfba224e3fd9a6d95a6570"
+        },
+        {
+          "fold": 1,
+          "asset": "E10_AortaSeg24_fold1.tar",
+          "size_mb": 392.54,
+          "sha256": "35599af2c8431a220dfe9aa0c6fb9f19efafd71456cdbe16cf9935a11c29e772"
+        },
+        {
+          "fold": 2,
+          "asset": "E10_AortaSeg24_fold2.tar",
+          "size_mb": 392.54,
+          "sha256": "7d65bade92434f1859b6688197f0b4b248f3d131db6779361571e45aa3bbd29b"
+        },
+        {
+          "fold": 3,
+          "asset": "E10_AortaSeg24_fold3.tar",
+          "size_mb": 392.54,
+          "sha256": "33a989a80fe2e5b031f796eec69907702f33e0fc2d3efd0e5746f80eb37dc4e4"
+        },
+        {
+          "fold": 4,
+          "asset": "E10_AortaSeg24_fold4.tar",
+          "size_mb": 392.54,
+          "sha256": "bce8a9e2cec2e064424bb53011b0ec5fd0ced32a1ec73327f2dcded3c128a9a1"
+        }
+      ]
+    },
+    "E10_SEGA_AVT": {
+      "experiment": "E10",
+      "dataset": "avt",
+      "description": "AnatoGraph-nnU-Net (binary aortic tree)",
+      "folds": [
+        {
+          "fold": 0,
+          "asset": "E10_SEGA_AVT_fold0.tar",
+          "size_mb": 537.23,
+          "sha256": "12fd6722f80e5dc06529d94bbee1b077bba87a0565bf227d145cebaa526dcd4e"
+        },
+        {
+          "fold": 1,
+          "asset": "E10_SEGA_AVT_fold1.tar",
+          "size_mb": 537.23,
+          "sha256": "6b3c41d78a8feaefcac8d4176854e202c5bd71ffd23b9a77cef675c3ddbe563a"
+        },
+        {
+          "fold": 2,
+          "asset": "E10_SEGA_AVT_fold2.tar",
+          "size_mb": 537.23,
+          "sha256": "a0e88d3baa687ef53325aa38564a1e604a9c04b64bd361973a4ff21d5914b74a"
+        },
+        {
+          "fold": 3,
+          "asset": "E10_SEGA_AVT_fold3.tar",
+          "size_mb": 537.23,
+          "sha256": "e255d0daaed7604925f6946dea314ec9f96a471a8d9c5b332aab94d0a55c17b3"
+        },
+        {
+          "fold": 4,
+          "asset": "E10_SEGA_AVT_fold4.tar",
+          "size_mb": 537.23,
+          "sha256": "ab29e7057149eb113a4bba98cf9cddec6aae0b351290b4d4e8d5c97024b66cb3"
+        }
+      ]
+    },
+    "E10_ImageTBAD": {
+      "experiment": "E10",
+      "dataset": "imagetbad",
+      "description": "AnatoGraph-nnU-Net (Type-B aortic dissection)",
+      "folds": [
+        {
+          "fold": 0,
+          "asset": "E10_ImageTBAD_fold0.tar",
+          "size_mb": 391.36,
+          "sha256": "e1f90eeb117de6e601118555081016001bdb777d297f7e6360655cb1925cf8c2"
+        },
+        {
+          "fold": 1,
+          "asset": "E10_ImageTBAD_fold1.tar",
+          "size_mb": 391.36,
+          "sha256": "0e23501fcee82d5aa19ab625d9b5f10bbf2058012b9411a692403bb5fc672acf"
+        },
+        {
+          "fold": 2,
+          "asset": "E10_ImageTBAD_fold2.tar",
+          "size_mb": 391.36,
+          "sha256": "8cc1b823ffe59e658a367cb86109b6f9e8094b951dc0432eb77db3423569f9f2"
+        },
+        {
+          "fold": 3,
+          "asset": "E10_ImageTBAD_fold3.tar",
+          "size_mb": 391.36,
+          "sha256": "240f2c3c55f89b53e01541e7e5d6246a5208bb79b7419e09e32587a1bff7d614"
+        },
+        {
+          "fold": 4,
+          "asset": "E10_ImageTBAD_fold4.tar",
+          "size_mb": 391.36,
+          "sha256": "4c5ad8bd91e5d09f92e552d16ed61072113a98e11e6844b4f8b623f46c552d54"
+        }
+      ]
+    },
+    "E10_BTCV": {
+      "experiment": "E10",
+      "dataset": "btcv",
+      "description": "AnatoGraph-nnU-Net (13 abdominal organs)",
+      "folds": [
+        {
+          "fold": 0,
+          "asset": "E10_BTCV_fold0.tar",
+          "size_mb": 540.96,
+          "sha256": "2a8f9eb0d5d9e0bffa95fa6803dd90bb74cc5ec4be4e015fe5b0eca6bc843e20"
+        },
+        {
+          "fold": 1,
+          "asset": "E10_BTCV_fold1.tar",
+          "size_mb": 540.96,
+          "sha256": "e68b12a6c56a059a2cf688fcae0e7657cdc761986b16acaac8631a39cb2c1922"
+        },
+        {
+          "fold": 2,
+          "asset": "E10_BTCV_fold2.tar",
+          "size_mb": 540.96,
+          "sha256": "7a4953d71e047b662ca41976079be1b963d70269d848bb51fa860cb4d5231b6d"
+        },
+        {
+          "fold": 3,
+          "asset": "E10_BTCV_fold3.tar",
+          "size_mb": 540.96,
+          "sha256": "b4ab81f5e4114811bd78cd87cfe14b18aed96c1fcbc16e6cb3b82f06dc44cd04"
+        },
+        {
+          "fold": 4,
+          "asset": "E10_BTCV_fold4.tar",
+          "size_mb": 540.96,
+          "sha256": "385275f74ffed296488cf0e6ece1f2692abfa1a054f11f18ab68162c20714683"
+        }
+      ]
+    },
+    "E10_Joint": {
+      "experiment": "E10",
+      "dataset": "joint",
+      "description": "AnatoGraph-nnU-Net 4-dataset joint pretrained backbone",
+      "folds": [
+        {
+          "fold": 0,
+          "asset": "E10_Joint_fold0.tar",
+          "size_mb": 393.84,
+          "sha256": "79aec86de785aaf777288aa487cfb181e2abdfec2de51e4f56b55a6568b27154"
+        },
+        {
+          "fold": 1,
+          "asset": "E10_Joint_fold1.tar",
+          "size_mb": 393.84,
+          "sha256": "b0c3ef9f2ee90ebe1d042d512cfee397b166513277388044e3fec01cc8c55dc6"
+        },
+        {
+          "fold": 2,
+          "asset": "E10_Joint_fold2.tar",
+          "size_mb": 393.84,
+          "sha256": "7177e212de1f55c015009ba3e97c1b4164112dada5b761aab4678b073799cb2e"
+        },
+        {
+          "fold": 3,
+          "asset": "E10_Joint_fold3.tar",
+          "size_mb": 393.84,
+          "sha256": "9d2c41f9b1448b93e8911069e88f4b301ba1a0e7751a53eee058e0b3c309792c"
+        },
+        {
+          "fold": 4,
+          "asset": "E10_Joint_fold4.tar",
+          "size_mb": 393.83,
+          "sha256": "45fa77ae0afbac01180c2e1d5b790a1509caea47385c8d71df8b1dc4bafa090a"
+        }
+      ]
+    },
+    "E18_AortaSeg24_CAGR": {
+      "experiment": "E18",
+      "dataset": "aortaseg24",
+      "description": "AnatoGraph-nnU-Net + CAGR multi-zone graph refiner",
+      "folds": [
+        {
+          "fold": 0,
+          "asset": "E18_AortaSeg24_CAGR_fold0.tar",
+          "size_mb": 391.49,
+          "sha256": "32df670d811362f0d59244ce58240ab5350a5c1a71ff5d732c25cdf3877239e0"
+        },
+        {
+          "fold": 1,
+          "asset": "E18_AortaSeg24_CAGR_fold1.tar",
+          "size_mb": 391.49,
+          "sha256": "3a396c31ce6fa4c5d992c8512e15aa6d9cb179e6a599712f40a67e2e2781a837"
+        },
+        {
+          "fold": 2,
+          "asset": "E18_AortaSeg24_CAGR_fold2.tar",
+          "size_mb": 391.49,
+          "sha256": "65987e809e7fb20629f39926bc3b79fc36d3839bab546547447e4ff6e754581d"
+        },
+        {
+          "fold": 3,
+          "asset": "E18_AortaSeg24_CAGR_fold3.tar",
+          "size_mb": 391.49,
+          "sha256": "b886b5254c9a518d75e35eecc8869985aa552c583c8aead4524eed8b66977aa6"
+        },
+        {
+          "fold": 4,
+          "asset": "E18_AortaSeg24_CAGR_fold4.tar",
+          "size_mb": 391.49,
+          "sha256": "d44dda1d90574ca2da40c273fe5141428eb1c648f947b7077a715ee9de8cf300"
+        }
+      ]
+    },
+    "E02_AortaSeg24": {
+      "experiment": "E02",
+      "dataset": "aortaseg24",
+      "description": "nnU-Net v2 ResEnc-L baseline (AortaSeg24)",
+      "folds": [
+        {
+          "fold": 0,
+          "asset": "E02_AortaSeg24_fold0.tar",
+          "size_mb": 392.33,
+          "sha256": "56ac0c6b29abd8be3757d84247de94efd139c409ba4469f75881861e4ff19080"
+        },
+        {
+          "fold": 1,
+          "asset": "E02_AortaSeg24_fold1.tar",
+          "size_mb": 392.33,
+          "sha256": "5e4373bd54a986097a3221a6b9c160ec9f2506ce614eeaafed1a33669efc64cd"
+        },
+        {
+          "fold": 2,
+          "asset": "E02_AortaSeg24_fold2.tar",
+          "size_mb": 392.33,
+          "sha256": "2c6c396135cf934c24957377c22b74f58723c6c7b8478ad91332235bc6fa12b6"
+        },
+        {
+          "fold": 3,
+          "asset": "E02_AortaSeg24_fold3.tar",
+          "size_mb": 392.33,
+          "sha256": "a40b42d563de33291f835e9cfab879bc097191a26650e0cd9e5dfa632d388a24"
+        },
+        {
+          "fold": 4,
+          "asset": "E02_AortaSeg24_fold4.tar",
+          "size_mb": 392.33,
+          "sha256": "568101e31357392aa081a97fc71aa60556b7769241632cf95f69c04ba214548d"
+        }
+      ]
+    },
+    "E02_SEGA_AVT": {
+      "experiment": "E02",
+      "dataset": "avt",
+      "description": "nnU-Net v2 ResEnc-L baseline (SEGA/AVT)",
+      "folds": [
+        {
+          "fold": 0,
+          "asset": "E02_SEGA_AVT_fold0.tar",
+          "size_mb": 537.01,
+          "sha256": "44da67ed22d6a0a09d5c6005d06cd44e39e07feb45bffd0b605bbecb3bf5030d"
+        },
+        {
+          "fold": 1,
+          "asset": "E02_SEGA_AVT_fold1.tar",
+          "size_mb": 537.01,
+          "sha256": "534de68286ec63ac38c4bb61855c8edbef2dbcaac73bf56ff6c9ab952f8cfaa0"
+        },
+        {
+          "fold": 2,
+          "asset": "E02_SEGA_AVT_fold2.tar",
+          "size_mb": 537.01,
+          "sha256": "75cae4d314de0a09866426662f1a91a00369c602b7c4a466eecf07ba72afc58c"
+        },
+        {
+          "fold": 3,
+          "asset": "E02_SEGA_AVT_fold3.tar",
+          "size_mb": 537.0,
+          "sha256": "d4939c37e19ea3b3e177cc952b2a8e9dec8f120cd0233509ab7cce757cda5f0f"
+        },
+        {
+          "fold": 4,
+          "asset": "E02_SEGA_AVT_fold4.tar",
+          "size_mb": 537.01,
+          "sha256": "b36af9b47577d598f40626dd2d1b7c997ea72897b35ffddedaa04faaf9b126f1"
+        }
+      ]
+    },
+    "E02_ImageTBAD": {
+      "experiment": "E02",
+      "dataset": "imagetbad",
+      "description": "nnU-Net v2 ResEnc-L baseline (ImageTBAD)",
+      "folds": [
+        {
+          "fold": 0,
+          "asset": "E02_ImageTBAD_fold0.tar",
+          "size_mb": 391.14,
+          "sha256": "336edae2098364dd612517231930a484199f13b1994dfa9267292ca8ff2b1573"
+        },
+        {
+          "fold": 1,
+          "asset": "E02_ImageTBAD_fold1.tar",
+          "size_mb": 391.14,
+          "sha256": "0a7744aad10393dd310ade20690d0a2e6cc0c6a3a2d4af46e9e10d576ce50e56"
+        },
+        {
+          "fold": 2,
+          "asset": "E02_ImageTBAD_fold2.tar",
+          "size_mb": 391.14,
+          "sha256": "390c9f1f642b141944e1d8aa39bf64d49119fb327973c6f0c3c05de1a1aaac2e"
+        },
+        {
+          "fold": 3,
+          "asset": "E02_ImageTBAD_fold3.tar",
+          "size_mb": 391.14,
+          "sha256": "be60c187e82b35d0d45775e0d1f1e0afd421194ae04bdb4c51b410e6bd020fde"
+        },
+        {
+          "fold": 4,
+          "asset": "E02_ImageTBAD_fold4.tar",
+          "size_mb": 391.14,
+          "sha256": "3b73e3d260acc4df4b20a1622fe9890f6c27cefc904788fc23987146fbc2e61d"
+        }
+      ]
+    },
+    "E02_BTCV": {
+      "experiment": "E02",
+      "dataset": "btcv",
+      "description": "nnU-Net v2 ResEnc-L baseline (BTCV)",
+      "folds": [
+        {
+          "fold": 0,
+          "asset": "E02_BTCV_fold0.tar",
+          "size_mb": 540.74,
+          "sha256": "76d6bce189854e73ccabacf22246fc69ec63c9701ccf1730b800fe97ffa95386"
+        },
+        {
+          "fold": 1,
+          "asset": "E02_BTCV_fold1.tar",
+          "size_mb": 540.74,
+          "sha256": "1972a50bb8165e8582e67b19af5282c686840ca476768edef4f1385d89eeb2cf"
+        },
+        {
+          "fold": 2,
+          "asset": "E02_BTCV_fold2.tar",
+          "size_mb": 540.74,
+          "sha256": "c6210b848f9e092700c7f964851871f15a19cb3a7e0888c9e29302bf9048861f"
+        },
+        {
+          "fold": 3,
+          "asset": "E02_BTCV_fold3.tar",
+          "size_mb": 540.74,
+          "sha256": "872d623463a05362c6cc64a83879878d75be219bcbb129f61bf5a10ed38f6952"
+        },
+        {
+          "fold": 4,
+          "asset": "E02_BTCV_fold4.tar",
+          "size_mb": 540.74,
+          "sha256": "d6077b17d3684594cc3b1c308af6d579add068068b543fde553055cee7616b89"
+        }
+      ]
+    }
+  }
+}

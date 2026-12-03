@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "AnatoGraph-nnU-Net: Cross-Dataset 3D Aortic and Abdominal Segmentation via Graph Refinement"
+type: software
+authors:
+  - family-names: Alex
+    given-names: Denna
+  - family-names: Martinez
+    given-names: Joseph
+  - family-names: Sobyanina
+    given-names: Charlie
+  - family-names: Alabi
+    given-names: Olamide
+  - family-names: Imran
+    given-names: Muhammad
+version: "1.0.0"
+repository-code: "https://github.com/iCARE-Lab/AnatoGraph-nnU-Net"
+keywords:
+  - medical image segmentation
+  - nnU-Net
+  - graph refinement
+  - cross-dataset learning
+  - aortic segmentation
+  - computed tomography

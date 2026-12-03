@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="950" viewBox="0 0 1600 950" role="img" aria-labelledby="title desc">
+  <title id="title">AnatoGraph-nnU-Net architecture</title>
+  <desc id="desc">A professional architecture diagram showing the nnU-Net backbone and the FCLF, BMGC, and FTNR novelties.</desc>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173B57"/><stop offset="1" stop-color="#245F78"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E7C78"/><stop offset="1" stop-color="#21A69A"/></linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#594D9B"/><stop offset="1" stop-color="#7B6CC8"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C75B29"/><stop offset="1" stop-color="#E58A42"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0F2533" flood-opacity="0.16"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#496273"/></marker>
+    <marker id="arrowTeal" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#168F87"/></marker>
+    <style>
+      .title{font:700 34px Inter,Arial,sans-serif;fill:#122B3C}.subtitle{font:400 17px Inter,Arial,sans-serif;fill:#536B7A}
+      .section{font:700 21px Inter,Arial,sans-serif;fill:#fff}.body{font:500 16px Inter,Arial,sans-serif;fill:#203947}
+      .small{font:500 14px Inter,Arial,sans-serif;fill:#536B7A}.tiny{font:600 13px Inter,Arial,sans-serif;fill:#3B5362}
+      .white{fill:#fff}.box{fill:#fff;stroke:#D6E1E7;stroke-width:2}.line{stroke:#496273;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#168F87;stroke-width:3;fill:none;stroke-dasharray:8 7;marker-end:url(#arrowTeal)}
+    </style>
+  </defs>
+  <rect width="1600" height="950" fill="#F5F8FA"/>
+  <rect x="0" y="0" width="1600" height="102" fill="#FFFFFF"/>
+  <text x="70" y="52" class="title">AnatoGraph–nnU-Net</text>
+  <text x="70" y="80" class="subtitle">Factorized supervision · bidirectional anatomical consistency · sparse native-resolution repair</text>
+  <rect x="1264" y="25" width="266" height="48" rx="24" fill="#E8F5F3" stroke="#87CFC7"/>
+  <text x="1397" y="55" text-anchor="middle" class="tiny" fill="#0E706B">nnU-Net v2 ResEnc-L backbone</text>
+
+  <!-- Main inference path -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="180" width="172" height="150" rx="18" class="box"/>
+    <rect x="92" y="208" width="118" height="75" rx="10" fill="#DDE8ED"/>
+    <path d="M103 264 C119 232 141 244 154 218 C166 247 187 239 200 267" fill="none" stroke="#B94444" stroke-width="9" stroke-linecap="round"/>
+    <text x="151" y="309" text-anchor="middle" class="body">3D CT / CTA</text>
+
+    <rect x="298" y="160" width="298" height="190" rx="20" fill="url(#navy)"/>
+    <text x="447" y="200" text-anchor="middle" class="section">nnU-Net v2</text>
+    <text x="447" y="229" text-anchor="middle" class="white" font-family="Inter,Arial" font-size="16">Residual encoder, 3D full resolution</text>
+    <g fill="#FFFFFF" opacity="0.92">
+      <rect x="332" y="255" width="43" height="52" rx="6"/><rect x="390" y="246" width="43" height="70" rx="6"/>
+      <rect x="448" y="237" width="43" height="88" rx="6"/><rect x="506" y="246" width="43" height="70" rx="6"/>
+    </g>
+    <text x="447" y="340" text-anchor="middle" class="white" font-family="Inter,Arial" font-size="14">self-configured plans + deep supervision</text>
+
+    <rect x="660" y="180" width="195" height="150" rx="18" class="box"/>
+    <text x="757" y="219" text-anchor="middle" class="body">First-pass logits</text>
+    <rect x="697" y="241" width="120" height="48" rx="8" fill="#E8EFF3"/>
+    <path d="M714 273 C731 248 749 267 766 246 C784 270 797 254 812 277" fill="none" stroke="#527A91" stroke-width="7" stroke-linecap="round"/>
+    <text x="757" y="312" text-anchor="middle" class="small">coarse mask + uncertainty</text>
+  </g>
+  <path d="M237 255 H288" class="line"/><path d="M596 255 H650" class="line"/>
+
+  <!-- Novelty 1 -->
+  <g filter="url(#shadow)">
+    <rect x="920" y="132" width="610" height="245" rx="22" class="box"/>
+    <path d="M920 154 Q920 132 942 132 H1508 Q1530 132 1530 154 V191 H920 Z" fill="url(#teal)"/>
+    <circle cx="955" cy="162" r="18" fill="#FFFFFF" opacity="0.95"/><text x="955" y="168" text-anchor="middle" font-family="Inter,Arial" font-size="16" font-weight="800" fill="#0E7C78">1</text>
+    <text x="986" y="169" class="section">FCLF — Factorized Cross-Dataset Label Field</text>
+    <rect x="951" y="217" width="135" height="76" rx="12" fill="#E7F6F4" stroke="#8ED3CC"/>
+    <text x="1018" y="247" text-anchor="middle" class="tiny">STRUCTURE</text><text x="1018" y="272" text-anchor="middle" class="small">organ / vessel</text>
+    <rect x="1107" y="217" width="135" height="76" rx="12" fill="#E7F6F4" stroke="#8ED3CC"/>
+    <text x="1174" y="247" text-anchor="middle" class="tiny">REGION</text><text x="1174" y="272" text-anchor="middle" class="small">zone / branch</text>
+    <rect x="1263" y="217" width="135" height="76" rx="12" fill="#E7F6F4" stroke="#8ED3CC"/>
+    <text x="1330" y="247" text-anchor="middle" class="tiny">COMPARTMENT</text><text x="1330" y="272" text-anchor="middle" class="small">TL / FL / thrombus</text>
+    <rect x="1418" y="210" width="82" height="91" rx="12" fill="#D6EFEB" stroke="#5DB8AE" stroke-width="2"/>
+    <text x="1459" y="239" text-anchor="middle" class="tiny">OBSERVE</text><text x="1459" y="261" text-anchor="middle" class="small">dataset</text><text x="1459" y="281" text-anchor="middle" class="small">labels</text>
+    <path d="M1087 255 H1097 M1243 255 H1253 M1399 255 H1408" stroke="#168F87" stroke-width="3" marker-end="url(#arrowTeal)"/>
+    <text x="1225" y="334" text-anchor="middle" class="small">Shared latent anatomy; missing label factors are marginalized, not marked background</text>
+  </g>
+  <path d="M855 238 C880 238 884 255 910 255" class="dash"/>
+
+  <!-- Novelty 2 -->
+  <g filter="url(#shadow)">
+    <rect x="340" y="430" width="560" height="250" rx="22" class="box"/>
+    <path d="M340 452 Q340 430 362 430 H878 Q900 430 900 452 V489 H340 Z" fill="url(#violet)"/>
+    <circle cx="375" cy="460" r="18" fill="#FFFFFF"/><text x="375" y="466" text-anchor="middle" font-family="Inter,Arial" font-size="16" font-weight="800" fill="#594D9B">2</text>
+    <text x="406" y="467" class="section">BMGC — Bidirectional Mask–Graph Consistency</text>
+    <rect x="374" y="523" width="155" height="96" rx="13" fill="#EFEDF9" stroke="#B9B0E4"/>
+    <text x="451" y="552" text-anchor="middle" class="tiny">MASK → GRAPH</text>
+    <text x="451" y="576" text-anchor="middle" class="small">soft skeleton</text><text x="451" y="598" text-anchor="middle" class="small">signed distance</text>
+    <rect x="704" y="523" width="160" height="96" rx="13" fill="#EFEDF9" stroke="#B9B0E4"/>
+    <text x="784" y="552" text-anchor="middle" class="tiny">GRAPH → MASK</text>
+    <text x="784" y="576" text-anchor="middle" class="small">reconstruction gate</text><text x="784" y="598" text-anchor="middle" class="small">relation constraints</text>
+    <path d="M539 555 H694" class="line"/><path d="M694 592 H539" stroke="#7B6CC8" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="560" y="531" width="112" height="78" rx="39" fill="#DED9F3"/>
+    <text x="616" y="561" text-anchor="middle" class="tiny">CONSISTENCY</text><text x="616" y="583" text-anchor="middle" class="small">violation map</text>
+    <text x="620" y="652" text-anchor="middle" class="small">Penalizes fragmentation, off-mask centerlines, and mask–surface disagreement</text>
+  </g>
+  <path d="M757 330 C757 385 620 383 620 420" class="line"/>
+
+  <!-- Novelty 3 -->
+  <g filter="url(#shadow)">
+    <rect x="955" y="430" width="575" height="250" rx="22" class="box"/>
+    <path d="M955 452 Q955 430 977 430 H1508 Q1530 430 1530 452 V489 H955 Z" fill="url(#orange)"/>
+    <circle cx="990" cy="460" r="18" fill="#FFFFFF"/><text x="990" y="466" text-anchor="middle" font-family="Inter,Arial" font-size="16" font-weight="800" fill="#C75B29">3</text>
+    <text x="1021" y="467" class="section">FTNR — Failure-Triggered Native-Resolution Refinement</text>
+    <rect x="988" y="521" width="129" height="98" rx="13" fill="#FFF0E7" stroke="#F0B083"/>
+    <text x="1052" y="548" text-anchor="middle" class="tiny">FAILURE SCORE</text><text x="1052" y="573" text-anchor="middle" class="small">entropy + graph</text><text x="1052" y="596" text-anchor="middle" class="small">+ surface mismatch</text>
+    <rect x="1152" y="521" width="129" height="98" rx="13" fill="#FFF0E7" stroke="#F0B083"/>
+    <text x="1216" y="548" text-anchor="middle" class="tiny">TOP-K CROPS</text><text x="1216" y="573" text-anchor="middle" class="small">non-maximum</text><text x="1216" y="596" text-anchor="middle" class="small">failure peaks</text>
+    <rect x="1316" y="521" width="180" height="98" rx="13" fill="#FDE5D6" stroke="#E99559" stroke-width="2"/>
+    <text x="1406" y="548" text-anchor="middle" class="tiny">LOCAL CORRECTOR</text><text x="1406" y="573" text-anchor="middle" class="small">native-resolution repair</text><text x="1406" y="596" text-anchor="middle" class="small">overlap-normalized fusion</text>
+    <path d="M1118 570 H1142 M1282 570 H1306" stroke="#C75B29" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="1242" y="652" text-anchor="middle" class="small">Computation is spent only where the first pass is uncertain or anatomically inconsistent</text>
+  </g>
+  <path d="M900 570 H945" class="dash"/>
+
+  <!-- Data and output -->
+  <g filter="url(#shadow)">
+    <rect x="66" y="746" width="928" height="130" rx="20" class="box"/>
+    <text x="102" y="780" class="body">Leakage-safe four-dataset pretraining</text>
+    <g font-family="Inter,Arial" font-size="15" font-weight="650" text-anchor="middle">
+      <rect x="102" y="806" width="185" height="43" rx="21" fill="#DDEBF3"/><text x="194" y="833" fill="#294B60">AortaSeg24 · 23</text>
+      <rect x="310" y="806" width="185" height="43" rx="21" fill="#E4F2F0"/><text x="402" y="833" fill="#21645F">SEGA/AVT · binary</text>
+      <rect x="518" y="806" width="185" height="43" rx="21" fill="#EFEAF7"/><text x="610" y="833" fill="#594D86">ImageTBAD · 3</text>
+      <rect x="726" y="806" width="230" height="43" rx="21" fill="#FCEADE"/><text x="841" y="833" fill="#8A4A27">BTCV · 13 organs</text>
+    </g>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1064" y="746" width="466" height="130" rx="20" fill="url(#navy)"/>
+    <text x="1297" y="784" text-anchor="middle" class="section">Final segmentation</text>
+    <text x="1297" y="813" text-anchor="middle" class="white" font-family="Inter,Arial" font-size="16">task-specific mask · calibrated failure map</text>
+    <text x="1297" y="842" text-anchor="middle" class="white" font-family="Inter,Arial" font-size="14">single model or locked 5-fold ensemble</text>
+  </g>
+  <path d="M994 811 H1054" class="line"/><path d="M1242 680 V736" class="line"/>
+  <text x="70" y="922" class="small">Training: shared factor field → dataset observation operator → BMGC constraints → task-specific fine-tuning. Inference: first pass → failure map → sparse correction → fused mask.</text>
+</svg>

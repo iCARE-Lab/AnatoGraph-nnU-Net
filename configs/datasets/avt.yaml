@@ -1,0 +1,22 @@
+dataset_key: avt
+display_name: SEGA / Aortic Vessel Tree (AVT)
+nnunet_dataset_id: 502
+nnunet_dataset_name: Dataset502_SEGA_AVT
+modality: CTA
+task_type: binary_segmentation
+foreground_classes: 1
+public_case_count: 56
+raw_directory: datasets/raw/avt
+nnunet_directory: datasets/nnUNet_raw/Dataset502_SEGA_AVT
+split_manifest: datasets/splits/avt_5fold.json
+split_policy: locked_source_stratified_45_train_11_test_with_5fold_development
+primary_metrics:
+  - dsc
+secondary_metrics:
+  - hd95_mm
+  - surface_dsc
+  - cldice
+  - branch_recall
+  - connected_component_count
+source_url: https://figshare.com/articles/dataset/Aortic_Vessel_Tree_AVT_CTA_Datasets_and_Segmentations/14806362
+access_note: The server stores SEG.A./AVT as Dataset104_SEGA; preserve KiTS, Rider, and Dongyang source metadata.

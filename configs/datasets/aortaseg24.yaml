@@ -1,0 +1,22 @@
+dataset_key: aortaseg24
+display_name: AortaSeg24
+nnunet_dataset_id: 501
+nnunet_dataset_name: Dataset501_AortaSeg24
+modality: CTA
+task_type: multiclass_segmentation
+foreground_classes: 23
+public_case_count: 100
+raw_directory: datasets/raw/aortaseg24
+nnunet_directory: datasets/nnUNet_raw/Dataset501_AortaSeg24
+split_manifest: datasets/splits/aortaseg24_5fold.json
+split_policy: locked_80_train_20_heldout_with_5fold_development
+primary_metrics:
+  - macro_dsc
+  - official_nsd
+secondary_metrics:
+  - per_class_dsc
+  - per_class_nsd
+  - hd95_mm
+  - topology_error_count
+source_url: https://aortaseg24.grand-challenge.org/
+access_note: The local manifest defines 80 development cases and 20 labeled held-out cases.

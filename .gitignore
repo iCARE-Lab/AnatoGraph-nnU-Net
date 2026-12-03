@@ -1,0 +1,33 @@
+# Python & environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+configs/paths.local.sh
+
+# OS & editor files
+.DS_Store
+._*
+.vscode/
+.idea/
+
+# Local datasets, checkpoints & outputs
+datasets/downloads/
+datasets/raw/
+datasets/manifests/
+datasets/nnUNet_raw/
+datasets/nnUNet_preprocessed/
+checkpoints/
+models/
+results/
+*.pth
+*.pt
+*.ckpt
+*.nii
+*.nii.gz

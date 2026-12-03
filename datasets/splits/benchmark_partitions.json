@@ -1,0 +1,1240 @@
+{
+  "aortaseg24": {
+    "development_count": 80,
+    "heldout_test_count": 20,
+    "development": [
+      {
+        "case_id": "AortaSeg24_0001"
+      },
+      {
+        "case_id": "AortaSeg24_0002"
+      },
+      {
+        "case_id": "AortaSeg24_0003"
+      },
+      {
+        "case_id": "AortaSeg24_0004"
+      },
+      {
+        "case_id": "AortaSeg24_0005"
+      },
+      {
+        "case_id": "AortaSeg24_0006"
+      },
+      {
+        "case_id": "AortaSeg24_0007"
+      },
+      {
+        "case_id": "AortaSeg24_0008"
+      },
+      {
+        "case_id": "AortaSeg24_0009"
+      },
+      {
+        "case_id": "AortaSeg24_0010"
+      },
+      {
+        "case_id": "AortaSeg24_0011"
+      },
+      {
+        "case_id": "AortaSeg24_0012"
+      },
+      {
+        "case_id": "AortaSeg24_0013"
+      },
+      {
+        "case_id": "AortaSeg24_0014"
+      },
+      {
+        "case_id": "AortaSeg24_0015"
+      },
+      {
+        "case_id": "AortaSeg24_0016"
+      },
+      {
+        "case_id": "AortaSeg24_0017"
+      },
+      {
+        "case_id": "AortaSeg24_0018"
+      },
+      {
+        "case_id": "AortaSeg24_0019"
+      },
+      {
+        "case_id": "AortaSeg24_0020"
+      },
+      {
+        "case_id": "AortaSeg24_0021"
+      },
+      {
+        "case_id": "AortaSeg24_0022"
+      },
+      {
+        "case_id": "AortaSeg24_0023"
+      },
+      {
+        "case_id": "AortaSeg24_0024"
+      },
+      {
+        "case_id": "AortaSeg24_0025"
+      },
+      {
+        "case_id": "AortaSeg24_0026"
+      },
+      {
+        "case_id": "AortaSeg24_0027"
+      },
+      {
+        "case_id": "AortaSeg24_0028"
+      },
+      {
+        "case_id": "AortaSeg24_0029"
+      },
+      {
+        "case_id": "AortaSeg24_0030"
+      },
+      {
+        "case_id": "AortaSeg24_0031"
+      },
+      {
+        "case_id": "AortaSeg24_0032"
+      },
+      {
+        "case_id": "AortaSeg24_0033"
+      },
+      {
+        "case_id": "AortaSeg24_0034"
+      },
+      {
+        "case_id": "AortaSeg24_0035"
+      },
+      {
+        "case_id": "AortaSeg24_0036"
+      },
+      {
+        "case_id": "AortaSeg24_0037"
+      },
+      {
+        "case_id": "AortaSeg24_0038"
+      },
+      {
+        "case_id": "AortaSeg24_0039"
+      },
+      {
+        "case_id": "AortaSeg24_0040"
+      },
+      {
+        "case_id": "AortaSeg24_0041"
+      },
+      {
+        "case_id": "AortaSeg24_0042"
+      },
+      {
+        "case_id": "AortaSeg24_0043"
+      },
+      {
+        "case_id": "AortaSeg24_0044"
+      },
+      {
+        "case_id": "AortaSeg24_0045"
+      },
+      {
+        "case_id": "AortaSeg24_0046"
+      },
+      {
+        "case_id": "AortaSeg24_0047"
+      },
+      {
+        "case_id": "AortaSeg24_0048"
+      },
+      {
+        "case_id": "AortaSeg24_0049"
+      },
+      {
+        "case_id": "AortaSeg24_0050"
+      },
+      {
+        "case_id": "AortaSeg24_0051"
+      },
+      {
+        "case_id": "AortaSeg24_0052"
+      },
+      {
+        "case_id": "AortaSeg24_0053"
+      },
+      {
+        "case_id": "AortaSeg24_0054"
+      },
+      {
+        "case_id": "AortaSeg24_0055"
+      },
+      {
+        "case_id": "AortaSeg24_0056"
+      },
+      {
+        "case_id": "AortaSeg24_0057"
+      },
+      {
+        "case_id": "AortaSeg24_0058"
+      },
+      {
+        "case_id": "AortaSeg24_0059"
+      },
+      {
+        "case_id": "AortaSeg24_0060"
+      },
+      {
+        "case_id": "AortaSeg24_0061"
+      },
+      {
+        "case_id": "AortaSeg24_0062"
+      },
+      {
+        "case_id": "AortaSeg24_0063"
+      },
+      {
+        "case_id": "AortaSeg24_0064"
+      },
+      {
+        "case_id": "AortaSeg24_0065"
+      },
+      {
+        "case_id": "AortaSeg24_0066"
+      },
+      {
+        "case_id": "AortaSeg24_0067"
+      },
+      {
+        "case_id": "AortaSeg24_0068"
+      },
+      {
+        "case_id": "AortaSeg24_0069"
+      },
+      {
+        "case_id": "AortaSeg24_0070"
+      },
+      {
+        "case_id": "AortaSeg24_0071"
+      },
+      {
+        "case_id": "AortaSeg24_0072"
+      },
+      {
+        "case_id": "AortaSeg24_0073"
+      },
+      {
+        "case_id": "AortaSeg24_0074"
+      },
+      {
+        "case_id": "AortaSeg24_0075"
+      },
+      {
+        "case_id": "AortaSeg24_0076"
+      },
+      {
+        "case_id": "AortaSeg24_0077"
+      },
+      {
+        "case_id": "AortaSeg24_0078"
+      },
+      {
+        "case_id": "AortaSeg24_0079"
+      },
+      {
+        "case_id": "AortaSeg24_0080"
+      }
+    ],
+    "heldout_test": [
+      {
+        "case_id": "AortaSeg24_0081"
+      },
+      {
+        "case_id": "AortaSeg24_0082"
+      },
+      {
+        "case_id": "AortaSeg24_0083"
+      },
+      {
+        "case_id": "AortaSeg24_0084"
+      },
+      {
+        "case_id": "AortaSeg24_0085"
+      },
+      {
+        "case_id": "AortaSeg24_0086"
+      },
+      {
+        "case_id": "AortaSeg24_0087"
+      },
+      {
+        "case_id": "AortaSeg24_0088"
+      },
+      {
+        "case_id": "AortaSeg24_0089"
+      },
+      {
+        "case_id": "AortaSeg24_0090"
+      },
+      {
+        "case_id": "AortaSeg24_0091"
+      },
+      {
+        "case_id": "AortaSeg24_0092"
+      },
+      {
+        "case_id": "AortaSeg24_0093"
+      },
+      {
+        "case_id": "AortaSeg24_0094"
+      },
+      {
+        "case_id": "AortaSeg24_0095"
+      },
+      {
+        "case_id": "AortaSeg24_0096"
+      },
+      {
+        "case_id": "AortaSeg24_0097"
+      },
+      {
+        "case_id": "AortaSeg24_0098"
+      },
+      {
+        "case_id": "AortaSeg24_0099"
+      },
+      {
+        "case_id": "AortaSeg24_0100"
+      }
+    ]
+  },
+  "avt": {
+    "development_count": 45,
+    "heldout_test_count": 11,
+    "development": [
+      {
+        "case_id": "SEGA_K001",
+        "source_case": "K1",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K002",
+        "source_case": "K2",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K003",
+        "source_case": "K3",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K004",
+        "source_case": "K4",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K005",
+        "source_case": "K5",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K006",
+        "source_case": "K6",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K008",
+        "source_case": "K8",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K009",
+        "source_case": "K9",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K010",
+        "source_case": "K10",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K011",
+        "source_case": "K11",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K013",
+        "source_case": "K13",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K015",
+        "source_case": "K15",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K017",
+        "source_case": "K17",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K018",
+        "source_case": "K18",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K019",
+        "source_case": "K19",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K020",
+        "source_case": "K20",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_R001",
+        "source_case": "R1",
+        "source_dataset": "Rider",
+        "condition_tag": "AD"
+      },
+      {
+        "case_id": "SEGA_R002",
+        "source_case": "R2",
+        "source_dataset": "Rider",
+        "condition_tag": "AD"
+      },
+      {
+        "case_id": "SEGA_R003",
+        "source_case": "R3",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_R004",
+        "source_case": "R4",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_R005",
+        "source_case": "R5",
+        "source_dataset": "Rider",
+        "condition_tag": "AD"
+      },
+      {
+        "case_id": "SEGA_R007",
+        "source_case": "R7",
+        "source_dataset": "Rider",
+        "condition_tag": "AD"
+      },
+      {
+        "case_id": "SEGA_R008",
+        "source_case": "R8",
+        "source_dataset": "Rider",
+        "condition_tag": "AD"
+      },
+      {
+        "case_id": "SEGA_R010",
+        "source_case": "R10",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_R011",
+        "source_case": "R11",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_R013",
+        "source_case": "R13",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_R015",
+        "source_case": "R15",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_R016",
+        "source_case": "R16",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_R017",
+        "source_case": "R17",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_R018",
+        "source_case": "R18",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_D001",
+        "source_case": "D1",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D002",
+        "source_case": "D2",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D003",
+        "source_case": "D3",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D004",
+        "source_case": "D4",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D005",
+        "source_case": "D5",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D006",
+        "source_case": "D6",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D007",
+        "source_case": "D7",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D008",
+        "source_case": "D8",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D009",
+        "source_case": "D9",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D011",
+        "source_case": "D11",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D012",
+        "source_case": "D12",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D013",
+        "source_case": "D13",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D015",
+        "source_case": "D15",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D016",
+        "source_case": "D16",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D017",
+        "source_case": "D17",
+        "source_dataset": "Dongyang"
+      }
+    ],
+    "heldout_test": [
+      {
+        "case_id": "SEGA_K007",
+        "source_case": "K7",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K012",
+        "source_case": "K12",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K014",
+        "source_case": "K14",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_K016",
+        "source_case": "K16",
+        "source_dataset": "KiTS"
+      },
+      {
+        "case_id": "SEGA_R006",
+        "source_case": "R6",
+        "source_dataset": "Rider",
+        "condition_tag": "AAA"
+      },
+      {
+        "case_id": "SEGA_R009",
+        "source_case": "R9",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_R012",
+        "source_case": "R12",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_R014",
+        "source_case": "R14",
+        "source_dataset": "Rider"
+      },
+      {
+        "case_id": "SEGA_D010",
+        "source_case": "D10",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D014",
+        "source_case": "D14",
+        "source_dataset": "Dongyang"
+      },
+      {
+        "case_id": "SEGA_D018",
+        "source_case": "D18",
+        "source_dataset": "Dongyang"
+      }
+    ]
+  },
+  "imagetbad": {
+    "development_count": 80,
+    "heldout_test_count": 20,
+    "development": [
+      {
+        "case_id": "ImageTBAD_0002",
+        "source_case_id": "2",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0003",
+        "source_case_id": "3",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0004",
+        "source_case_id": "4",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0005",
+        "source_case_id": "5",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0006",
+        "source_case_id": "6",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0007",
+        "source_case_id": "7",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0008",
+        "source_case_id": "8",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0012",
+        "source_case_id": "12",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0013",
+        "source_case_id": "13",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0014",
+        "source_case_id": "14",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0022",
+        "source_case_id": "22",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0026",
+        "source_case_id": "26",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0027",
+        "source_case_id": "27",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0029",
+        "source_case_id": "29",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0031",
+        "source_case_id": "31",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0034",
+        "source_case_id": "34",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0038",
+        "source_case_id": "38",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0040",
+        "source_case_id": "40",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0041",
+        "source_case_id": "41",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0042",
+        "source_case_id": "42",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0043",
+        "source_case_id": "43",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0044",
+        "source_case_id": "44",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0045",
+        "source_case_id": "45",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0047",
+        "source_case_id": "47",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0052",
+        "source_case_id": "52",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0063",
+        "source_case_id": "63",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0066",
+        "source_case_id": "66",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0068",
+        "source_case_id": "68",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0069",
+        "source_case_id": "69",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0070",
+        "source_case_id": "70",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0072",
+        "source_case_id": "72",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0073",
+        "source_case_id": "73",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0074",
+        "source_case_id": "74",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0075",
+        "source_case_id": "75",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0076",
+        "source_case_id": "76",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0077",
+        "source_case_id": "77",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0078",
+        "source_case_id": "78",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0082",
+        "source_case_id": "82",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0083",
+        "source_case_id": "83",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0086",
+        "source_case_id": "86",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0090",
+        "source_case_id": "90",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0091",
+        "source_case_id": "91",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0093",
+        "source_case_id": "93",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0098",
+        "source_case_id": "98",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0099",
+        "source_case_id": "99",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0101",
+        "source_case_id": "101",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0102",
+        "source_case_id": "102",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0103",
+        "source_case_id": "103",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0104",
+        "source_case_id": "104",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0106",
+        "source_case_id": "106",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0109",
+        "source_case_id": "109",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0114",
+        "source_case_id": "114",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0115",
+        "source_case_id": "115",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0117",
+        "source_case_id": "117",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0122",
+        "source_case_id": "122",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0125",
+        "source_case_id": "125",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0126",
+        "source_case_id": "126",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0127",
+        "source_case_id": "127",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0129",
+        "source_case_id": "129",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0130",
+        "source_case_id": "130",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0133",
+        "source_case_id": "133",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0136",
+        "source_case_id": "136",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0137",
+        "source_case_id": "137",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0139",
+        "source_case_id": "139",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0143",
+        "source_case_id": "143",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0150",
+        "source_case_id": "150",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0151",
+        "source_case_id": "151",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0154",
+        "source_case_id": "154",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0157",
+        "source_case_id": "157",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0159",
+        "source_case_id": "159",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0161",
+        "source_case_id": "161",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0162",
+        "source_case_id": "162",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0164",
+        "source_case_id": "164",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0173",
+        "source_case_id": "173",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0175",
+        "source_case_id": "175",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0180",
+        "source_case_id": "180",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0181",
+        "source_case_id": "181",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0189",
+        "source_case_id": "189",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0191",
+        "source_case_id": "191",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0192",
+        "source_case_id": "192",
+        "has_false_lumen_thrombus": true
+      }
+    ],
+    "heldout_test": [
+      {
+        "case_id": "ImageTBAD_0036",
+        "source_case_id": "36",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0050",
+        "source_case_id": "50",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0051",
+        "source_case_id": "51",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0058",
+        "source_case_id": "58",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0067",
+        "source_case_id": "67",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0079",
+        "source_case_id": "79",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0080",
+        "source_case_id": "80",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0085",
+        "source_case_id": "85",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0107",
+        "source_case_id": "107",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0108",
+        "source_case_id": "108",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0110",
+        "source_case_id": "110",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0112",
+        "source_case_id": "112",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0113",
+        "source_case_id": "113",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0145",
+        "source_case_id": "145",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0152",
+        "source_case_id": "152",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0155",
+        "source_case_id": "155",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0160",
+        "source_case_id": "160",
+        "has_false_lumen_thrombus": false
+      },
+      {
+        "case_id": "ImageTBAD_0163",
+        "source_case_id": "163",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0165",
+        "source_case_id": "165",
+        "has_false_lumen_thrombus": true
+      },
+      {
+        "case_id": "ImageTBAD_0186",
+        "source_case_id": "186",
+        "has_false_lumen_thrombus": true
+      }
+    ]
+  },
+  "btcv": {
+    "development_count": 24,
+    "heldout_test_count": 6,
+    "development": [
+      {
+        "case_id": "BTCV_0001",
+        "source_case_id": "img0001"
+      },
+      {
+        "case_id": "BTCV_0002",
+        "source_case_id": "img0002"
+      },
+      {
+        "case_id": "BTCV_0003",
+        "source_case_id": "img0003"
+      },
+      {
+        "case_id": "BTCV_0004",
+        "source_case_id": "img0004"
+      },
+      {
+        "case_id": "BTCV_0005",
+        "source_case_id": "img0005"
+      },
+      {
+        "case_id": "BTCV_0006",
+        "source_case_id": "img0006"
+      },
+      {
+        "case_id": "BTCV_0007",
+        "source_case_id": "img0007"
+      },
+      {
+        "case_id": "BTCV_0008",
+        "source_case_id": "img0008"
+      },
+      {
+        "case_id": "BTCV_0009",
+        "source_case_id": "img0009"
+      },
+      {
+        "case_id": "BTCV_0010",
+        "source_case_id": "img0010"
+      },
+      {
+        "case_id": "BTCV_0021",
+        "source_case_id": "img0021"
+      },
+      {
+        "case_id": "BTCV_0022",
+        "source_case_id": "img0022"
+      },
+      {
+        "case_id": "BTCV_0023",
+        "source_case_id": "img0023"
+      },
+      {
+        "case_id": "BTCV_0024",
+        "source_case_id": "img0024"
+      },
+      {
+        "case_id": "BTCV_0025",
+        "source_case_id": "img0025"
+      },
+      {
+        "case_id": "BTCV_0026",
+        "source_case_id": "img0026"
+      },
+      {
+        "case_id": "BTCV_0027",
+        "source_case_id": "img0027"
+      },
+      {
+        "case_id": "BTCV_0028",
+        "source_case_id": "img0028"
+      },
+      {
+        "case_id": "BTCV_0029",
+        "source_case_id": "img0029"
+      },
+      {
+        "case_id": "BTCV_0030",
+        "source_case_id": "img0030"
+      },
+      {
+        "case_id": "BTCV_0031",
+        "source_case_id": "img0031"
+      },
+      {
+        "case_id": "BTCV_0032",
+        "source_case_id": "img0032"
+      },
+      {
+        "case_id": "BTCV_0033",
+        "source_case_id": "img0033"
+      },
+      {
+        "case_id": "BTCV_0034",
+        "source_case_id": "img0034"
+      }
+    ],
+    "heldout_test": [
+      {
+        "case_id": "BTCV_0035",
+        "source_case_id": "img0035"
+      },
+      {
+        "case_id": "BTCV_0036",
+        "source_case_id": "img0036"
+      },
+      {
+        "case_id": "BTCV_0037",
+        "source_case_id": "img0037"
+      },
+      {
+        "case_id": "BTCV_0038",
+        "source_case_id": "img0038"
+      },
+      {
+        "case_id": "BTCV_0039",
+        "source_case_id": "img0039"
+      },
+      {
+        "case_id": "BTCV_0040",
+        "source_case_id": "img0040"
+      }
+    ]
+  }
+}

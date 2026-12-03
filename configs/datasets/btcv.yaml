@@ -1,0 +1,23 @@
+dataset_key: btcv
+display_name: Beyond the Cranial Vault
+nnunet_dataset_id: 504
+nnunet_dataset_name: Dataset504_BTCV
+modality: CT
+task_type: multiclass_segmentation
+foreground_classes: 13
+public_labeled_cases: 30
+locked_training_cases: 24
+locked_heldout_cases: 6
+raw_directory: datasets/raw/btcv
+nnunet_directory: datasets/nnUNet_raw/Dataset504_BTCV
+split_manifest: datasets/splits/btcv_5fold.json
+split_policy: icare_locked_24_train_6_heldout_with_5fold_development
+primary_metrics:
+  - mean_13_organ_dsc
+secondary_metrics:
+  - per_organ_dsc
+  - hd95_mm
+  - small_organ_mean_dsc
+  - aorta_dsc
+source_url: https://www.synapse.org/Synapse:syn3193805/wiki/217786
+access_note: The 24/6 partition is an iCARE research split, not an official BTCV benchmark split. Treat the common 8-organ Synapse protocol separately.

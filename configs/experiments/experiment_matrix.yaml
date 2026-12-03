@@ -1,0 +1,126 @@
+project: anatograph_nnunet
+backbone_control: nnunetv2_resenc_l_3d_fullres
+folds: [0, 1, 2, 3, 4]
+development_seeds: [2026]
+final_seeds: [2026, 2027, 2028]
+datasets: [aortaseg24, avt, imagetbad, btcv]
+
+controls:
+  matched_preprocessing: true
+  matched_augmentation: true
+  matched_training_duration: true
+  matched_inference_settings: true
+  save_out_of_fold_probabilities: true
+  official_test_after_lock_only: true
+  joint_dataset_sampling: balanced
+
+experiments:
+  - id: E00
+    name: data_audit_and_split_lock
+    action: data_quality_control
+
+  - id: E01
+    name: nnunetv2_default
+    modules: {fclf: false, bmgc: false, ftnr: false}
+    joint_pretraining: false
+
+  - id: E02
+    name: resenc_l_control
+    modules: {fclf: false, bmgc: false, ftnr: false}
+    joint_pretraining: false
+
+  - id: E03
+    name: fclf_only
+    modules: {fclf: true, bmgc: false, ftnr: false}
+    joint_pretraining: true
+
+  - id: E04
+    name: bmgc_only
+    modules: {fclf: false, bmgc: true, ftnr: false}
+    joint_pretraining: false
+
+  - id: E05
+    name: ftnr_only
+    modules: {fclf: false, bmgc: false, ftnr: true}
+    joint_pretraining: false
+
+  - id: E06
+    name: fclf_bmgc
+    modules: {fclf: true, bmgc: true, ftnr: false}
+    joint_pretraining: true
+
+  - id: E07
+    name: fclf_ftnr
+    modules: {fclf: true, bmgc: false, ftnr: true}
+    joint_pretraining: true
+
+  - id: E08
+    name: bmgc_ftnr
+    modules: {fclf: false, bmgc: true, ftnr: true}
+    joint_pretraining: false
+
+  - id: E09
+    name: full_single_dataset
+    modules: {fclf: true, bmgc: true, ftnr: true}
+    joint_pretraining: false
+
+  - id: E10
+    name: full_joint_pretraining
+    modules: {fclf: true, bmgc: true, ftnr: true}
+    joint_pretraining: true
+
+  - id: E11
+    name: full_locked_ensemble
+    based_on: E10
+    ensemble_folds: [0, 1, 2, 3, 4]
+    run_after_method_lock: true
+
+  - id: E12
+    name: refinement_trigger_ablation
+    based_on: E10
+    pretrained_from: E10
+    modules: {fclf: true, bmgc: true, ftnr: true}
+    joint_pretraining: false
+    variants: [entropy, graph, surface, combined]
+
+  - id: E13
+    name: topology_loss_comparison
+    based_on: E10
+    pretrained_from: E10
+    modules: {fclf: true, bmgc: true, ftnr: true}
+    joint_pretraining: false
+    variants: [dice_ce, cldice, skeleton_recall, bmgc]
+
+  - id: E14
+    name: data_efficiency
+    based_on: E10
+    pretrained_from: E10
+    modules: {fclf: true, bmgc: true, ftnr: true}
+    joint_pretraining: false
+    label_fractions: [0.10, 0.25, 0.50, 1.00]
+
+  - id: E15
+    name: cross_domain_robustness
+    perturbations: [contrast, gaussian_noise, mild_blur, rigid_rotation, spacing_degradation]
+
+  - id: E16
+    name: refinement_efficiency
+    based_on: E10
+    pretrained_from: E10
+    modules: {fclf: true, bmgc: true, ftnr: true}
+    joint_pretraining: false
+    refinement_crop_counts: [0, 1, 2, 4, 8]
+
+  - id: E17
+    name: statistical_analysis_and_paper_artifacts
+    primary_comparison: E10_vs_E02
+
+  - id: E18
+    name: aortaseg24_class_aware_residual_graph_refiner
+    based_on: E10
+    modules: {fclf: true, bmgc: true, ftnr: true, cagr: true}
+    joint_pretraining: false
+    dataset: aortaseg24
+    initialization: matched_fold_task_specific_E10
+    freeze_base_pilot: true
+    validation: five_fold_out_of_fold

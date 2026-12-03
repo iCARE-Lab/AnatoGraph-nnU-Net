@@ -1,0 +1,6 @@
+dataset: avt
+expected_foreground_classes: 1
+projection_rule: Merge all annotated aortic structures, regions, and pathology compartments into vessel-tree foreground.
+mappings:
+  - {label: 0, name: background, structure: background, region: unspecified, compartment: unspecified}
+  - {label: 1, name: vascular_tree, structure: aorta, region: any, compartment: any}

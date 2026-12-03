@@ -1,0 +1,13 @@
+dataset: imagetbad
+expected_foreground_classes: 3
+projection_rule: Marginalize anatomical region and project pathology-compartment factors to the three observed labels.
+mappings:
+  - {label: 0, name: background, structure: background, region: unspecified, compartment: unspecified}
+  - {label: 1, name: true_lumen, structure: aorta, region: any, compartment: true_lumen}
+  - {label: 2, name: false_lumen, structure: aorta, region: any, compartment: false_lumen}
+  - {label: 3, name: false_lumen_thrombus, structure: aorta, region: any, compartment: false_lumen_thrombus}
+constraints:
+  - true_lumen_inside_aortic_envelope
+  - false_lumen_inside_aortic_envelope
+  - false_lumen_thrombus_inside_aortic_envelope
+  - compartments_mutually_exclusive

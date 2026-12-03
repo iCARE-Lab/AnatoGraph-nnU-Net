@@ -1,0 +1,55 @@
+factors:
+  structure:
+    - background
+    - aorta
+    - aortic_branch
+    - liver
+    - spleen
+    - pancreas
+    - stomach
+    - gallbladder
+    - right_kidney
+    - left_kidney
+    - esophagus
+    - inferior_vena_cava
+    - portal_and_splenic_veins
+    - right_adrenal_gland
+    - left_adrenal_gland
+  region:
+    - unspecified
+    - any
+    - abdomen
+    - zone_0
+    - innominate_artery
+    - zone_1
+    - left_common_carotid_artery
+    - zone_2
+    - left_subclavian_artery
+    - zone_3
+    - zone_4
+    - zone_5
+    - zone_6
+    - celiac_artery
+    - zone_7
+    - superior_mesenteric_artery
+    - zone_8
+    - left_renal_artery
+    - right_renal_artery
+    - zone_9
+    - right_common_iliac_artery
+    - left_common_iliac_artery
+    - right_internal_iliac_artery
+    - left_internal_iliac_artery
+    - right_external_iliac_artery
+    - left_external_iliac_artery
+  compartment:
+    - unspecified
+    - any
+    - true_lumen
+    - false_lumen
+    - false_lumen_thrombus
+observation_operators:
+  aortaseg24: configs/labels/aortaseg24_projection.yaml
+  avt: configs/labels/avt_projection.yaml
+  imagetbad: configs/labels/imagetbad_projection.yaml
+  btcv: configs/labels/btcv_projection.yaml

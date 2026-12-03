@@ -1,0 +1,28 @@
+dataset: aortaseg24
+expected_foreground_classes: 23
+projection_rule: Marginalize pathology compartment and project aortic region or branch factors to observed labels.
+mappings:
+  - {label: 0, name: background, structure: background, region: unspecified, compartment: unspecified}
+  - {label: 1, name: zone_0, structure: aorta, region: zone_0, compartment: unspecified}
+  - {label: 2, name: innominate_artery, structure: aortic_branch, region: innominate_artery, compartment: unspecified}
+  - {label: 3, name: zone_1, structure: aorta, region: zone_1, compartment: unspecified}
+  - {label: 4, name: left_common_carotid_artery, structure: aortic_branch, region: left_common_carotid_artery, compartment: unspecified}
+  - {label: 5, name: zone_2, structure: aorta, region: zone_2, compartment: unspecified}
+  - {label: 6, name: left_subclavian_artery, structure: aortic_branch, region: left_subclavian_artery, compartment: unspecified}
+  - {label: 7, name: zone_3, structure: aorta, region: zone_3, compartment: unspecified}
+  - {label: 8, name: zone_4, structure: aorta, region: zone_4, compartment: unspecified}
+  - {label: 9, name: zone_5, structure: aorta, region: zone_5, compartment: unspecified}
+  - {label: 10, name: zone_6, structure: aorta, region: zone_6, compartment: unspecified}
+  - {label: 11, name: celiac_artery, structure: aortic_branch, region: celiac_artery, compartment: unspecified}
+  - {label: 12, name: zone_7, structure: aorta, region: zone_7, compartment: unspecified}
+  - {label: 13, name: superior_mesenteric_artery, structure: aortic_branch, region: superior_mesenteric_artery, compartment: unspecified}
+  - {label: 14, name: zone_8, structure: aorta, region: zone_8, compartment: unspecified}
+  - {label: 15, name: right_renal_artery, structure: aortic_branch, region: right_renal_artery, compartment: unspecified}
+  - {label: 16, name: left_renal_artery, structure: aortic_branch, region: left_renal_artery, compartment: unspecified}
+  - {label: 17, name: zone_9, structure: aorta, region: zone_9, compartment: unspecified}
+  - {label: 18, name: right_common_iliac_artery, structure: aortic_branch, region: right_common_iliac_artery, compartment: unspecified}
+  - {label: 19, name: left_common_iliac_artery, structure: aortic_branch, region: left_common_iliac_artery, compartment: unspecified}
+  - {label: 20, name: right_internal_iliac_artery, structure: aortic_branch, region: right_internal_iliac_artery, compartment: unspecified}
+  - {label: 21, name: left_internal_iliac_artery, structure: aortic_branch, region: left_internal_iliac_artery, compartment: unspecified}
+  - {label: 22, name: right_external_iliac_artery, structure: aortic_branch, region: right_external_iliac_artery, compartment: unspecified}
+  - {label: 23, name: left_external_iliac_artery, structure: aortic_branch, region: left_external_iliac_artery, compartment: unspecified}
