@@ -9,7 +9,7 @@ Denna Alex¹ · Joseph Martinez¹ · Charlie Sobyanina¹ · Olamide Alabi² · M
 ¹ [iCARE Lab](https://icare-lab.github.io), Kennesaw State University &nbsp;·&nbsp; ² Emory University
 
 [![iCARE Lab](https://img.shields.io/badge/iCARE_Lab-KSU-0A66C2?style=flat-square)](https://icare-lab.github.io)
-[![Release v1.0.0](https://img.shields.io/badge/Checkpoints-50_Models_(v1.0.0)-16A34A?style=flat-square&logo=github)](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/tag/v1.0.0)
+[![Release v1.0.0](https://img.shields.io/badge/Checkpoints-50_Checkpoints_(v1.0.0)-16A34A?style=flat-square&logo=github)](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/tag/v1.0.0)
 [![nnU-Net v2](https://img.shields.io/badge/nnU--Net_v2-2.8.1-0D9488?style=flat-square)](https://github.com/MIC-DKFZ/nnUNet)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.8-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-475569?style=flat-square)](LICENSE)
@@ -22,29 +22,61 @@ Denna Alex¹ · Joseph Martinez¹ · Charlie Sobyanina¹ · Olamide Alabi² · M
   <img src="assets/anatograph_overview.png" width="100%" alt="AnatoGraph-nnU-Net Architecture">
 </p>
 
-**AnatoGraph-nnU-Net** extends the 3D `nnU-Net v2` ResEnc-L backbone across incompatible CT/CTA label spaces via four linked modules: [**FCLF**](src/anatograph_nnunet/label_space/factors.py) *(shared structure/region/compartment embeddings; [factors](configs/labels/universal_label_factors.yaml))* → [**BMGC**](src/anatograph_nnunet/topology/ops.py) *(differentiable centerline & signed-distance gating; [losses](src/anatograph_nnunet/losses/anatograph_loss.py))* → [**FTNR**](src/anatograph_nnunet/refinement/sparse_refiner.py) *(top-$K$ $48^3$ native-resolution crop repair)* → [**CAGR**](src/anatograph_nnunet/refinement/class_aware_graph_refiner.py) *(24-node aortic anatomy graph refiner; [network](src/anatograph_nnunet/networks/anatograph.py), [trainer](src/anatograph_nnunet/trainers/nnunet_trainer_anatograph.py))*.
+**AnatoGraph-nnU-Net** extends the 3D `nnU-Net v2` ResEnc-L backbone (`E02`) through [**FCLF**](src/anatograph_nnunet/label_space/factors.py) *(shared structure, region & compartment embeddings; [factors](configs/labels/universal_label_factors.yaml))*, [**BMGC**](src/anatograph_nnunet/topology/ops.py) *(differentiable centerline & signed-distance gating; [losses](src/anatograph_nnunet/losses/anatograph_loss.py))*, and [**FTNR**](src/anatograph_nnunet/refinement/sparse_refiner.py) *(Top-4 native-resolution crops, 48 × 48 × 48 voxels)* (**`E10`**). An optional [**Class-Aware Residual Graph Refiner (CAGR)**](src/anatograph_nnunet/refinement/class_aware_graph_refiner.py) extends `E10` for 23-zone aortic topology on AortaSeg24 (**`E18`**; [network](src/anatograph_nnunet/networks/anatograph.py), [trainer](src/anatograph_nnunet/trainers/nnunet_trainer_anatograph.py)).
 
 ---
 
 ## Quickstart
 
 ```bash
-# 1. Clone & install (Python >= 3.10, CUDA PyTorch, nnU-Net v2.8.1)
-git clone https://github.com/iCARE-Lab/AnatoGraph-nnU-Net.git && cd AnatoGraph-nnU-Net
-PYTHON_BIN=python3.11 bash scripts/setup_env.sh && source .venv/bin/activate && source scripts/env.sh
+# 1. Clone and install (omit PYTHON_BIN if default python3 is >= 3.10)
+git clone https://github.com/iCARE-Lab/AnatoGraph-nnU-Net.git
+cd AnatoGraph-nnU-Net
+PYTHON_BIN=python3.11 bash scripts/setup_env.sh
+source .venv/bin/activate && source scripts/env.sh
 
-# 2. Download SHA-256 verified weights (add '--folds 0' for a single fold, or '--list' to browse)
-python scripts/download_checkpoints.py --model E10_SEGA_AVT
+# 2. Download one SHA-256 verified fold (~393 MiB; use '--list' to browse all 10 model groups)
+python scripts/download_checkpoints.py --model E10_AortaSeg24 --folds 0
 
-# 3. Segment 3D NIfTI volumes (place *_0000.nii.gz scans inside input/)
-anatograph-predict --model-dir checkpoints/E10_SEGA_AVT --input input/ --output predictions/ --folds 0 1 2 3 4
+# 3. Place single-channel CTA scan(s) named *_0000.nii.gz inside input/ and run inference
+mkdir -p input
+anatograph-predict --model-dir checkpoints/E10_AortaSeg24 --input input/ --output predictions/ --folds 0 --device cuda
 ```
+
+```text
+AnatoGraph-nnU-Net/
+├── input/case001_0000.nii.gz      # Input 3D CT/CTA scan (nnU-Net _0000 channel suffix)
+├── predictions/case001.nii.gz     # Generated 3D segmentation mask
+└── checkpoints/E10_AortaSeg24/    # Extracted plans, dataset.json & fold_0 checkpoint
+```
+
+<details>
+<summary><b>Five-Fold Ensemble Inference, System Requirements & SSL Troubleshooting</b></summary>
+<br>
+
+```bash
+# Optional 5-fold ensemble inference (~1.92 GiB total download; use --device cpu if no CUDA GPU)
+python scripts/download_checkpoints.py --model E10_AortaSeg24 --folds 0 1 2 3 4
+anatograph-predict --model-dir checkpoints/E10_AortaSeg24 --input input/ --output predictions/ --folds 0 1 2 3 4 --device cuda
+```
+
+| Component | Tested Configuration |
+|:---|:---|
+| Operating system | Linux |
+| Python | `3.11.15` (`>= 3.10` supported) |
+| PyTorch | `2.8.0` (`2.8.0+cu129` in paper GPU runs) |
+| CUDA (original GPU environment) | `12.9` |
+| nnU-Net | `2.8.1` (unmodified package) |
+| Hardware | CUDA-compatible NVIDIA GPU for GPU inference; CPU-only installation verified |
+
+**SSL Certificate Troubleshooting (Institutional Proxies):** If `download_checkpoints.py` encounters an SSL verification error behind a institutional firewall, export your system CA bundle or `certifi` path before downloading: `export SSL_CERT_FILE=$(python -c "import certifi; print(certifi.where())")`.
+</details>
 
 ---
 
 ## Benchmarks & Model Zoo
 
-Five-fold cross-validation across **229 development scans** (57 held-out test scans; exact IDs in [`benchmark_partitions.json`](datasets/splits/benchmark_partitions.json)). Click `F0`–`F4` to download individual fold archives directly from [Release v1.0.0](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/tag/v1.0.0):
+Reported scores are five-fold out-of-fold cross-validation metrics on the **229 development scans**—not results from the **57 independent held-out test scans** (exact split IDs in [`benchmark_partitions.json`](datasets/splits/benchmark_partitions.json)). Use [`download_checkpoints.py`](scripts/download_checkpoints.py) or click `F0`–`F4` (`tar -xf <archive>.tar -C checkpoints/`) from [Release v1.0.0](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/tag/v1.0.0):
 
 | Benchmark | Classes & Splits | ResEnc-L (`E02`) | AnatoGraph (`E10`) | `E10` Weights (5 Folds) |
 |:---|:---|:---:|:---:|:---:|
@@ -60,13 +92,22 @@ Five-fold cross-validation across **229 development scans** (57 held-out test sc
 | Model ID | Role / Notes | Direct Fold Downloads (`v1.0.0`) |
 |:---|:---|:---:|
 | `E10_Joint` | 4-dataset joint backbone ([Folds](datasets/splits/joint_5fold.json) · [Plan](configs/plans/Dataset505_AnatoGraphJoint/nnUNetResEncUNetLPlans.json)) | [F0](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E10_Joint_fold0.tar) · [F1](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E10_Joint_fold1.tar) · [F2](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E10_Joint_fold2.tar) · [F3](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E10_Joint_fold3.tar) · [F4](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E10_Joint_fold4.tar) |
-| `E18_AortaSeg24_CAGR` | `E10` + CAGR on AortaSeg24 (`5.54 mm` HD95, `88.73%` clDice) | [F0](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E18_AortaSeg24_CAGR_fold0.tar) · [F1](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E18_AortaSeg24_CAGR_fold1.tar) · [F2](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E18_AortaSeg24_CAGR_fold2.tar) · [F3](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E18_AortaSeg24_CAGR_fold3.tar) · [F4](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E18_AortaSeg24_CAGR_fold4.tar) |
+| `E18_AortaSeg24_CAGR` | `E10` + CAGR adapter on AortaSeg24 (see metric breakdown below) | [F0](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E18_AortaSeg24_CAGR_fold0.tar) · [F1](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E18_AortaSeg24_CAGR_fold1.tar) · [F2](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E18_AortaSeg24_CAGR_fold2.tar) · [F3](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E18_AortaSeg24_CAGR_fold3.tar) · [F4](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E18_AortaSeg24_CAGR_fold4.tar) |
 | `E02_SEGA_AVT` | ResEnc-L baseline on SEGA/AVT | [F0](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_SEGA_AVT_fold0.tar) · [F1](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_SEGA_AVT_fold1.tar) · [F2](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_SEGA_AVT_fold2.tar) · [F3](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_SEGA_AVT_fold3.tar) · [F4](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_SEGA_AVT_fold4.tar) |
 | `E02_ImageTBAD` | ResEnc-L baseline on ImageTBAD | [F0](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_ImageTBAD_fold0.tar) · [F1](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_ImageTBAD_fold1.tar) · [F2](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_ImageTBAD_fold2.tar) · [F3](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_ImageTBAD_fold3.tar) · [F4](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_ImageTBAD_fold4.tar) |
 | `E02_BTCV` | ResEnc-L baseline on BTCV | [F0](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_BTCV_fold0.tar) · [F1](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_BTCV_fold1.tar) · [F2](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_BTCV_fold2.tar) · [F3](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_BTCV_fold3.tar) · [F4](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_BTCV_fold4.tar) |
 | `E02_AortaSeg24` | ResEnc-L baseline on AortaSeg24 | [F0](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_AortaSeg24_fold0.tar) · [F1](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_AortaSeg24_fold1.tar) · [F2](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_AortaSeg24_fold2.tar) · [F3](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_AortaSeg24_fold3.tar) · [F4](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/E02_AortaSeg24_fold4.tar) |
 
-Checksums: [`SHA256SUMS.txt`](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/SHA256SUMS.txt) · [`configs/checkpoints_manifest.json`](configs/checkpoints_manifest.json)
+**`E18_AortaSeg24_CAGR` Five-Fold Cross-Validation Summary:**
+
+| E18 AortaSeg24 Metric | Value |
+|:---|---:|
+| Macro Dice | `78.03%` |
+| Macro HD95 | `5.54 mm` |
+| Foreground clDice (Table I) | `97.72%` |
+| Macro clDice (23-zone mean) | `88.73%` |
+
+Checksums & omit-optimizer note: [`SHA256SUMS.txt`](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/SHA256SUMS.txt) · [`configs/checkpoints_manifest.json`](configs/checkpoints_manifest.json) (weights are stripped of optimizer state for inference and transfer initialization).
 </details>
 
 ---
@@ -85,7 +126,7 @@ Checksums: [`SHA256SUMS.txt`](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/re
 
 ## Train & Evaluate
 
-1. **Prepare Data:** Point [`configs/paths.example.sh`](configs/paths.example.sh) (`cp configs/paths.example.sh configs/paths.local.sh`) to your authorized dataset folders, then run [`bash scripts/prepare_all.sh`](scripts/prepare_all.sh) to convert, verify locked splits, and preprocess with our exact ResEnc-L plans.
+1. **Prepare Data:** Organize authorized datasets per the guide below, set paths in `configs/paths.local.sh` (`cp configs/paths.example.sh configs/paths.local.sh`), and run [`bash scripts/prepare_all.sh`](scripts/prepare_all.sh).
 2. **Train & Evaluate ([`train.py`](src/anatograph_nnunet/cli/train.py) · [`evaluate.py`](src/anatograph_nnunet/cli/evaluate.py)):**
 
 ```bash
@@ -93,32 +134,58 @@ Checksums: [`SHA256SUMS.txt`](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/re
 anatograph-train --experiment E10 --dataset joint --fold 0 --seed 2026
 anatograph-train --experiment E10 --dataset aortaseg24 --fold 0 --seed 2026 --initial-lr 0.001
 
-# Evaluate NIfTI predictions (DSC, NSD@1mm, HD95, clDice, Fragmentation Excess)
+# Evaluate matching NIfTI masks (e.g. predictions/case001.nii.gz vs labels/case001.nii.gz)
 anatograph-evaluate --predictions predictions/ --references labels/ --dataset-json checkpoints/E10_AortaSeg24/dataset.json --output metrics/
 ```
 
+> **Cross-Validation Reproducibility:** To reproduce the reported five-fold cross-validation results, evaluate each development case using only its assigned validation-fold model (see [`collect_oof_predictions.py`](scripts/evaluate/collect_oof_predictions.py)). Do not use the five-fold ensemble to evaluate the development cohort.
+
 <details>
-<summary><b>Baseline (<code>E02</code>), CAGR Adapter (<code>E18</code>) & Repository Map</b></summary>
+<summary><b>Dataset Preparation Guide (Directory Layout, Case IDs, Labels & Preprocessing)</b></summary>
+<br>
+
+No raw CT/CTA scans are redistributed; obtain access from each dataset provider. Before running [`prepare_all.sh`](scripts/prepare_all.sh), place converted single-channel `.nii.gz` files into `imagesTr`/`labelsTr` (229 development cases) and `imagesTs`/`labelsTs` (57 held-out cases) matching [`benchmark_partitions.json`](datasets/splits/benchmark_partitions.json):
+
+```text
+<DatasetRoot>/
+├── imagesTr/<case_id>_0000.nii.gz   # Development CT/CTA volumes
+├── labelsTr/<case_id>.nii.gz        # Development integer segmentation masks
+├── imagesTs/<case_id>_0000.nii.gz   # Held-out test CT/CTA volumes
+└── labelsTs/<case_id>.nii.gz        # Held-out test masks (optional for conversion)
+```
+
+| Dataset Key (`configs/datasets/`) | Dev / Held-Out | Locked `case_id` Format (`benchmark_partitions.json`) | Foreground Labels (`0` = background) |
+|:---|:---:|:---|:---|
+| [`aortaseg24`](configs/datasets/aortaseg24.yaml) (`Dataset501`) | `80` / `20` | `AortaSeg24_0001` … `AortaSeg24_0100` | `1–23`: aortic zones & major branches |
+| [`avt`](configs/datasets/avt.yaml) (`Dataset502`) | `45` / `11` | `SEGA_K001`, `SEGA_R001`, `SEGA_D001` *(KiTS/Rider/Dongyang NRRD → NIfTI)* | `1`: binary aortic vessel tree |
+| [`imagetbad`](configs/datasets/imagetbad.yaml) (`Dataset503`) | `80` / `20` | `ImageTBAD_0002` … *(mapped from raw numeric `source_case_id`)* | `1`: true lumen, `2`: false lumen, `3`: FLT |
+| [`btcv`](configs/datasets/btcv.yaml) (`Dataset504`) | `24` / `6` | `BTCV_0001` … *(research split mapped from raw `img0001`)* | `1–13`: abdominal organs |
+
+**What `bash scripts/prepare_all.sh` executes:** (1) audits image/mask geometry ([`audit_dataset.py`](scripts/prepare_data/audit_dataset.py)), (2) converts `Dataset501–504` and builds 41-class `Dataset505_AnatoGraphJoint` ([`convert_to_nnunet.py`](scripts/prepare_data/convert_to_nnunet.py), [`build_joint_dataset.py`](scripts/prepare_data/build_joint_dataset.py)), (3) verifies zero overlap and exact 5-fold case counts ([`verify_locked_splits.py`](scripts/prepare_data/verify_locked_splits.py)), and (4) extracts fingerprints, applies the locked [`nnUNetResEncUNetLPlans.json`](configs/plans) plans, preprocesses `3d_fullres`, and installs [`datasets/splits/*_5fold.json`](datasets/splits).
+</details>
+
+<details>
+<summary><b>Baseline (<code>E02</code>), CAGR Adapter (<code>E18</code>), Verification & Repository Map</b></summary>
 <br>
 
 ```bash
 # ResEnc-L baseline (E02)
 anatograph-train --experiment E02 --dataset aortaseg24 --fold 0 --seed 2026
 
-# CAGR multi-zone graph adapter (E18) on frozen E10 fold
+# CAGR multi-zone graph adapter (E18) initialized from matching E10 fold
 anatograph-train --experiment E18 --dataset aortaseg24 --fold 0 --seed 2026 \
   --initial-lr 0.0001 --num-epochs 120 --freeze-base-for-cagr \
   --pretrained-weights checkpoints/E10_AortaSeg24/fold_0/checkpoint_final.pth
 
-# Run syntax & unit test suite
+# Verify Python AST, shell syntax, repository layout & 22 unit tests
 bash scripts/check_project.sh
 ```
 
 - [`src/anatograph_nnunet/`](src/anatograph_nnunet) — Core PyTorch & nnU-Net v2 modules, trainer, losses, and CLI
 - [`configs/`](configs) — [Dataset specs](configs/datasets), [FCLF label projections](configs/labels), [ResEnc-L plans](configs/plans), and [experiment matrix](configs/experiments/experiment_matrix.yaml)
 - [`datasets/splits/`](datasets/splits) — Leakage-free 5-fold splits and [229/57 benchmark partitions](datasets/splits/benchmark_partitions.json)
-- [`scripts/`](scripts) — [Checkpoint downloader](scripts/download_checkpoints.py), [data prep](scripts/prepare_all.sh), and [paired statistics](scripts/analysis/statistical_analysis.py)
-- [`tests/`](tests) — Unit tests for modules, losses, splits, and metrics
+- [`scripts/`](scripts) — [Checkpoint downloader](scripts/download_checkpoints.py), [data prep](scripts/prepare_all.sh), [post-processing](scripts/evaluate/select_postprocessing.py), and [paired statistics](scripts/analysis/statistical_analysis.py)
+- [`tests/`](tests) — Automated unit tests for modules, losses, splits, and metrics
 </details>
 
 ---
@@ -130,10 +197,11 @@ bash scripts/check_project.sh
   title     = {AnatoGraph-nnU-Net: Cross-Dataset 3D Aortic and Abdominal Segmentation via Graph Refinement},
   author    = {Alex, Denna and Martinez, Joseph and Sobyanina, Charlie and Alabi, Olamide and Imran, Muhammad},
   booktitle = {IEEE 17th Annual Computing and Communication Workshop and Conference (CCWC)},
-  year      = {2027}
+  year      = {2027},
+  note      = {Accepted}
 }
 ```
 
 <div align="center">
-<sub>Licensed under <a href="LICENSE">Apache-2.0</a> · Research use only · Datasets subject to original licenses · <a href="https://icare-lab.github.io">iCARE Lab</a>, Kennesaw State University</sub>
+<sub>Licensed under <a href="LICENSE">Apache-2.0</a> · Research use only (not clinically validated) · Datasets subject to original provider terms · <a href="https://icare-lab.github.io">iCARE Lab</a>, Kennesaw State University</sub>
 </div>
