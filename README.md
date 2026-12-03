@@ -12,7 +12,8 @@ Denna Alex¹ · Joseph Martinez¹ · Charlie Sobyanina¹ · Olamide Alabi² · M
 [![Release v1.0.0](https://img.shields.io/badge/Checkpoints-50_Checkpoints_(v1.0.0)-16A34A?style=flat-square&logo=github)](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/tag/v1.0.0)
 [![nnU-Net v2](https://img.shields.io/badge/nnU--Net_v2-2.8.1-0D9488?style=flat-square)](https://github.com/MIC-DKFZ/nnUNet)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.8-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](pyproject.toml)
-[![License](https://img.shields.io/badge/License-Apache_2.0-475569?style=flat-square)](LICENSE)
+[![Code License](https://img.shields.io/badge/Code-Apache_2.0-475569?style=flat-square)](LICENSE)
+[![Weights License](https://img.shields.io/badge/Weights-CC_BY--NC--SA_4.0-0F766E?style=flat-square)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 [Quickstart](#quickstart) · [Benchmarks & Model Zoo](#benchmarks--model-zoo) · [Visual Results](#visual-results) · [Train & Evaluate](#train--evaluate) · [Citation](#citation)
 
@@ -107,7 +108,7 @@ Reported scores are five-fold out-of-fold cross-validation metrics on the **229 
 | Foreground clDice (Table I) | `97.72%` |
 | Macro clDice (class-wise mean) | `88.73%` |
 
-Checksums & omit-optimizer note: [`SHA256SUMS.txt`](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/SHA256SUMS.txt) · [`configs/checkpoints_manifest.json`](configs/checkpoints_manifest.json) (weights are stripped of optimizer state for inference and transfer initialization).
+Checksums & omit-optimizer note: [`SHA256SUMS.txt`](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/download/v1.0.0/SHA256SUMS.txt) · [`configs/checkpoints_manifest.json`](configs/checkpoints_manifest.json) (weights omit optimizer state and are distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for non-commercial academic research).
 </details>
 
 ---
@@ -215,5 +216,5 @@ bash scripts/check_project.sh
 ```
 
 <div align="center">
-<sub>Licensed under <a href="LICENSE">Apache-2.0</a> · Research use only (not clinically validated) · Datasets subject to original provider terms · <a href="https://icare-lab.github.io">iCARE Lab</a>, Kennesaw State University</sub>
+<sub>Code: <a href="LICENSE">Apache-2.0</a> · Pretrained Checkpoints: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> (non-commercial academic research only; not clinically validated) · Datasets subject to original provider terms · <a href="https://icare-lab.github.io">iCARE Lab</a>, Kennesaw State University</sub>
 </div>
