@@ -12,7 +12,7 @@ controls:
   matched_inference_settings: true
   save_out_of_fold_probabilities: true
   official_test_after_lock_only: true
-  joint_dataset_sampling: balanced
+  joint_dataset_sampling: uniform_case_sampling
 
 experiments:
   - id: E00
