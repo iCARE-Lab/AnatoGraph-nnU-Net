@@ -15,6 +15,7 @@ Denna Alex · Joseph Martinez · Charlie Sobyanina · Olamide Alabi · Muhammad 
 ![nnU-Net](https://img.shields.io/badge/nnU--Net-2.8.1-008080)
 ![Models](https://img.shields.io/badge/Checkpoints-50-177345)
 ![Datasets](https://img.shields.io/badge/Datasets-4-2563EB)
+![License](https://img.shields.io/badge/License-Apache_2.0-0F766E)
 
 [Overview](#overview) |
 [Results](#results) |
@@ -144,8 +145,8 @@ are required.
 
 ## Pretrained Models
 
-The planned v1.0.0 release contains 50 checkpoints
-across ten model groups, subject to release approval.
+All 50 checkpoints across ten model groups are available in
+[Release v1.0.0](https://github.com/iCARE-Lab/AnatoGraph-nnU-Net/releases/tag/v1.0.0).
 
 | Model ID | Task | Folds |
 |---|---|---:|
@@ -166,8 +167,7 @@ List model groups:
 python scripts/download_checkpoints.py --list
 ```
 
-Once the release assets are published, download
-one fold:
+Download one fold:
 
 ```bash
 python scripts/download_checkpoints.py \
